@@ -114,12 +114,13 @@ async function loadVoice(){
    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
    await audioCtx.resume();
    tts=new HeadTTS({
-     endpoints:["webgpu","wasm"],
+     endpoints:["webgpu"],
      languages:["en-us"],
      voices:["af_bella"],
      workerModule:"https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/modules/worker-tts.mjs",
      dictionaryURL:"https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/dictionaries/",
      dtypeWebgpu:"q8",
+     splitSentences:false,
      dtypeWasm:"q4",
      defaultVoice:"af_bella",
      defaultLanguage:"en-us",
