@@ -1,30 +1,43 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nico — Voice Prototype V4.1</title>
+<title>Nico — Voice Prototype V4.2 Streaming</title>
 <style>
 :root{color-scheme:dark;--muted:#9aabc2}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#1b3150 0%,#0b1424 42%,#070b13 100%);font-family:system-ui,Arial,sans-serif;color:#eef7ff;display:flex;align-items:center;justify-content:center;padding:20px}
-main{width:min(720px,100%);display:grid;gap:16px}header{text-align:center}h1{font-size:34px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:14px}
-.robot-wrap{display:flex;justify-content:center}.robot{width:min(440px,90vw);aspect-ratio:1.38/1;background:linear-gradient(145deg,#1c2c43,#101a2a 65%,#0c1421);border:3px solid #314964;border-radius:48px;box-shadow:0 22px 70px #0009,inset 0 2px 4px #ffffff14;position:relative;display:flex;align-items:center;justify-content:center;gap:38px;padding:35px 25px;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#1b3150 0%,#0b1424 42%,#070b13 100%);font-family:system-ui,Arial,sans-serif;color:#eef7ff;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:min(720px,100%);display:grid;gap:16px}
+header{text-align:center}
+h1{font-size:34px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.robot-wrap{display:flex;justify-content:center}
+.robot{width:min(440px,90vw);aspect-ratio:1.38/1;background:linear-gradient(145deg,#1c2c43,#101a2a 65%,#0c1421);border:3px solid #314964;border-radius:48px;box-shadow:0 22px 70px #0009,inset 0 2px 4px #ffffff14;position:relative;display:flex;align-items:center;justify-content:center;gap:38px;padding:35px 25px;overflow:hidden}
 .robot:before{content:"";position:absolute;inset:9px;border:1px solid #9bc9e51a;border-radius:38px;pointer-events:none}
 .eye{width:clamp(72px,17vw,112px);height:clamp(82px,19vw,124px);border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 50% 36%,#b9f5ff 0%,#6bdcff 20%,#2699ed 57%,#1760bd 100%);box-shadow:0 0 25px #36b9ff9c,inset 0 -9px 18px #073d8a80;position:relative;transition:height .12s ease,transform .12s ease}
 .eye:after{content:"";position:absolute;width:24%;height:17%;left:21%;top:16%;border-radius:50%;background:#fff;opacity:.9;filter:blur(1px)}
 .mouth{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:76px;height:15px;border-radius:0 0 45px 45px;border:3px solid #70d9ff;border-top:0;filter:drop-shadow(0 0 7px #35baff);transition:height .07s ease,border-radius .07s ease,width .07s ease}
 .status{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;min-height:22px;text-align:center}
-.dot{width:8px;height:8px;border-radius:50%;background:#71849d;flex:none}.dot.ready{background:#53dfa0;box-shadow:0 0 10px #53dfa0}.dot.busy{background:#ffc45e;box-shadow:0 0 10px #ffc45e}
-.panel{background:#101a2a;border:1px solid #293c55;border-radius:20px;padding:18px;display:grid;gap:12px}label{font-size:13px;color:#b9c9dc}
+.dot{width:8px;height:8px;border-radius:50%;background:#71849d;flex:none}
+.dot.ready{background:#53dfa0;box-shadow:0 0 10px #53dfa0}
+.dot.busy{background:#ffc45e;box-shadow:0 0 10px #ffc45e}
+.panel{background:#101a2a;border:1px solid #293c55;border-radius:20px;padding:18px;display:grid;gap:12px}
+label{font-size:13px;color:#b9c9dc}
 textarea{width:100%;min-height:84px;resize:vertical;border-radius:12px;border:1px solid #3b526d;background:#091321;color:#f1f8ff;padding:13px;font:inherit;line-height:1.45}
-.buttons{display:flex;flex-wrap:wrap;gap:10px}button{border:0;border-radius:12px;padding:12px 17px;font-weight:700;font-size:14px;cursor:pointer;background:#197fc4;color:white}button.secondary{background:#24374f;color:#e5f2ff}button:disabled{opacity:.42;cursor:not-allowed}
-.note{font-size:12px;line-height:1.5;color:#91a4bb}#detail{font-size:12px;color:#91a4bb;min-height:16px;white-space:pre-wrap}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}
+button{border:0;border-radius:12px;padding:12px 17px;font-weight:700;font-size:14px;cursor:pointer;background:#197fc4;color:white}
+button.secondary{background:#24374f;color:#e5f2ff}
+button:disabled{opacity:.42;cursor:not-allowed}
+.note{font-size:12px;line-height:1.5;color:#91a4bb}
+#detail{font-size:12px;color:#91a4bb;min-height:16px;white-space:pre-wrap}
 @media(max-width:430px){.robot{gap:23px;border-radius:34px}.eye{width:70px;height:82px}.mouth{bottom:19%}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Meet Nico</h1><p>Voice prototype V4.1 · Kokoro neural voice</p></header>
+<header><h1>Meet Nico</h1><p>Voice prototype V4.2 · Streaming Kokoro neural voice</p></header>
 <div class="robot-wrap"><div class="robot" id="robot" aria-label="Nico's animated face"><div class="eye"></div><div class="eye"></div><div class="mouth" id="mouth"></div></div></div>
 <div class="status"><span class="dot" id="dot"></span><span id="statusText">Voice not loaded yet</span></div>
 <section class="panel">
@@ -32,15 +45,17 @@ textarea{width:100%;min-height:84px;resize:vertical;border-radius:12px;border:1p
 <textarea id="speechText">Hey! I'm Nico. It's really nice to meet you. What should we build today?</textarea>
 <div class="buttons"><button id="loadBtn">Load Nico's voice</button><button id="speakBtn" disabled>Speak</button><button id="stopBtn" class="secondary" disabled>Stop</button></div>
 <div id="detail"></div>
-<div class="note">The voice model loads once and stays loaded while this page remains open. The first load may take a few minutes. Later phrases reuse it. This is a voice-and-face test, not Nico's AI brain yet.</div>
+<div class="note">The voice model loads once and stays loaded while this page remains open. Speech can begin sentence-by-sentence as audio is generated. This is a voice-and-face test, not Nico's AI brain yet.</div>
 </section>
 </main>
 <script type="module">
 import { HeadTTS } from "https://cdn.jsdelivr.net/npm/@met4citizen/headtts@1.4/+esm";
 const $=id=>document.getElementById(id), mouth=$("mouth"), loadBtn=$("loadBtn"), speakBtn=$("speakBtn"), stopBtn=$("stopBtn");
-let tts=null, audioCtx=null, source=null, activeBuffer=null, visemeData=null, startedAt=0, raf=0, ready=false, loading=false;
+let tts=null, audioCtx=null, sources=[], visemeTracks=[], nextStartTime=0, raf=0, ready=false, loading=false, speaking=false;
+
 function status(msg,kind=""){ $("statusText").textContent=msg; $("dot").className="dot"+(kind?" "+kind:""); }
 function detail(msg){$("detail").textContent=msg||"";}
+
 function setMouth(v){
  const closed=["PP","FF","sil","nn","DD"].includes(v);
  const wide=["E","I","SS","CH","TH","RR"].includes(v);
@@ -50,19 +65,48 @@ function setMouth(v){
  mouth.style.borderTop=closed?"0":"3px solid #70d9ff";
  mouth.style.background=closed?"transparent":"#09223a";
 }
+
 function stopSpeech(){
- if(source){try{source.stop()}catch(e){} source.disconnect();source=null;}
- activeBuffer=null;visemeData=null;cancelAnimationFrame(raf);setMouth("sil");stopBtn.disabled=true;
+ for(const s of sources){try{s.stop()}catch(e){} try{s.disconnect()}catch(e){}}
+ sources=[];visemeTracks=[];nextStartTime=audioCtx?.currentTime||0;
+ cancelAnimationFrame(raf);raf=0;setMouth("sil");stopBtn.disabled=true;speaking=false;
 }
+
 function animate(){
- if(!source||!visemeData||!audioCtx)return;
- const ms=(audioCtx.currentTime-startedAt)*1000;
- const {visemes=[],vtimes=[],vdurations=[]}=visemeData;
- let v="sil";
- for(let i=0;i<visemes.length;i++){if(ms>=vtimes[i] && ms<=vtimes[i]+(vdurations[i]||80)){v=visemes[i];break;}}
- setMouth(v);
- if(source)raf=requestAnimationFrame(animate);
+ if(!audioCtx||!speaking){raf=0;return;}
+ const now=audioCtx.currentTime;
+ let current=null;
+ for(const track of visemeTracks){
+   if(now>=track.start && now<=track.end){current=track;break;}
+ }
+ if(current){
+   const ms=(now-current.start)*1000;
+   const {visemes=[],vtimes=[],vdurations=[]}=current.data;
+   let v="sil";
+   for(let i=0;i<visemes.length;i++){
+     if(ms>=vtimes[i] && ms<=vtimes[i]+(vdurations[i]||80)){v=visemes[i];break;}
+   }
+   setMouth(v);
+ } else setMouth("sil");
+ visemeTracks=visemeTracks.filter(t=>t.end>now);
+ if(sources.length || visemeTracks.length) raf=requestAnimationFrame(animate);
+ else {speaking=false;raf=0;setMouth("sil");stopBtn.disabled=true;status("Ready for another phrase","ready");detail("Finished speaking. The voice model remains loaded.");}
 }
+
+function playAudioMessage(message){
+ const buffer=message?.data?.audio;
+ if(!(buffer instanceof AudioBuffer))throw new Error("The voice engine didn't return a playable audio buffer.");
+ const node=audioCtx.createBufferSource();
+ node.buffer=buffer;node.connect(audioCtx.destination);
+ const start=Math.max(audioCtx.currentTime+0.035,nextStartTime);
+ const end=start+buffer.duration;
+ node.start(start);nextStartTime=end;
+ sources.push(node);visemeTracks.push({start,end,data:message.data});
+ node.onended=()=>{try{node.disconnect()}catch(e){}sources=sources.filter(s=>s!==node);};
+ speaking=true;stopBtn.disabled=false;
+ if(!raf)raf=requestAnimationFrame(animate);
+}
+
 async function loadVoice(){
  if(ready||loading)return;
  loading=true;loadBtn.disabled=true;status("Starting voice engine…","busy");detail("Preparing browser audio and downloading the voice model.");
@@ -82,37 +126,49 @@ async function loadVoice(){
      defaultSpeed:1.02,
      defaultAudioEncoding:"wav",
      audioCtx
-   }, err=>{console.error("HeadTTS error:",err);detail("Voice engine error: "+(err?.message||String(err)));});
+   });
    await tts.connect(null, ev=>{
      const pct=ev?.lengthComputable?Math.round(ev.loaded/ev.total*100):null;
      status(pct!==null?`Loading voice model… ${pct}%`:"Loading voice model…","busy");
    });
    await tts.setup({voice:"af_bella",language:"en-us",speed:1.02,audioEncoding:"wav"});
-   ready=true;speakBtn.disabled=false;loadBtn.textContent="Voice loaded";status("Nico's voice is ready","ready");detail("Model loaded and ready. Try more than one phrase—the model stays loaded.");
+   ready=true;speakBtn.disabled=false;loadBtn.textContent="Voice loaded";status("Nico's voice is ready","ready");
+   detail("Voice model loaded. Processing backend: "+(tts.device||"not reported")+".");
  }catch(err){
-   console.error(err);status("Voice couldn't start","");detail("Technical detail: "+(err?.message||String(err))+"\nIf this mentions WebGPU, worker, or security, the browser may be blocking local-file AI processing.");
+   console.error(err);status("Voice couldn't start","");detail("Technical detail: "+(err?.message||String(err)));
    loadBtn.disabled=false;loadBtn.textContent="Try loading again";
  }finally{loading=false;}
 }
+
 async function speak(){
  if(!ready||loading)return;
  const text=$("speechText").value.trim();if(!text)return;
- stopSpeech();loading=true;speakBtn.disabled=true;loadBtn.disabled=true;status("Making Nico's speech…","busy");detail("The model is already loaded; generating this phrase.");
+ stopSpeech();loading=true;speakBtn.disabled=true;loadBtn.disabled=true;status("Making Nico's speech…","busy");detail("Generating speech. Nico should begin speaking as sentence audio arrives.");
  try{
    await audioCtx.resume();
-   const messages=await tts.synthesize({input:text});
-   const audioMsg=messages.find(m=>m.type==="audio");
-   const errorMsg=messages.find(m=>m.type==="error");
-   if(errorMsg)throw new Error(errorMsg.data?.error||"Speech generation failed.");
-   const buffer=audioMsg?.data?.audio;
-   if(!(buffer instanceof AudioBuffer))throw new Error("The voice engine didn't return a playable audio buffer.");
-   activeBuffer=buffer;visemeData=audioMsg.data;source=audioCtx.createBufferSource();source.buffer=buffer;source.connect(audioCtx.destination);
-   source.onended=()=>{if(source){source.disconnect();source=null;}activeBuffer=null;visemeData=null;cancelAnimationFrame(raf);setMouth("sil");stopBtn.disabled=true;status("Ready for another phrase","ready");};
-   startedAt=audioCtx.currentTime;source.start();stopBtn.disabled=false;status("Nico is speaking","ready");animate();detail("Speech generated. Try another phrase to confirm the model stays loaded.");
+   let gotAudio=false;
+   await tts.synthesize(
+     {input:text},
+     message=>{
+       if(message.type==="audio"){
+         gotAudio=true;
+         try{playAudioMessage(message);status("Nico is speaking","ready");}
+         catch(err){console.error(err);detail("Audio playback issue: "+err.message);}
+       } else if(message.type==="error"){
+         console.error("HeadTTS synthesis error:",message.data);
+         detail("Speech error: "+(message.data?.error||"Unknown synthesis error"));
+       }
+     },
+     err=>{console.error("HeadTTS synthesis error:",err);detail("Speech error: "+(err?.message||String(err)));}
+   );
+   if(!gotAudio)throw new Error("No audio arrived from the voice engine.");
+   detail("Streaming sentence audio. The voice model stays loaded for the next phrase.");
  }catch(err){console.error(err);status("Couldn't generate speech","");detail("Technical detail: "+(err?.message||String(err)));}
  finally{loading=false;speakBtn.disabled=!ready;loadBtn.disabled=ready;}
 }
-loadBtn.addEventListener("click",loadVoice);speakBtn.addEventListener("click",speak);
+
+loadBtn.addEventListener("click",loadVoice);
+speakBtn.addEventListener("click",speak);
 stopBtn.addEventListener("click",()=>{stopSpeech();status("Speech stopped","ready");});
 </script>
 </body>
